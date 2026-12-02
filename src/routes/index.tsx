@@ -8,7 +8,7 @@ import { getPinStatus, lockPin } from "@/lib/pin.functions";
 import { ResultCountdown, useResultPending } from "@/components/result-countdown";
 import { WelcomeModal } from "@/components/welcome-modal";
 
-import { CLASS_OPTIONS } from "@/lib/fbise-shared";
+import { CLASS_OPTIONS, includeCurrentResultOptions } from "@/lib/fbise-shared";
 import { downloadBlob, parseRollNumbers, type CardData } from "@/lib/result-utils";
 import logoUrl from "@/assets/academy-logo.png";
 
@@ -168,11 +168,14 @@ function Index() {
       .then(({ data }) => {
         const options = data?.value;
         if (Array.isArray(options) && options.length > 0) {
-          setClassOptions(options as { value: string; label: string }[]);
+          const currentOptions = includeCurrentResultOptions(
+            options as { value: string; label: string }[],
+          );
+          setClassOptions(currentOptions);
           setCls((current) =>
-            (options as { value: string }[]).some((o) => o.value === current)
+            currentOptions.some((o) => o.value === current)
               ? current
-              : (options as { value: string }[])[0].value,
+              : (currentOptions[0]?.value ?? CLASS_OPTIONS[0].value),
           );
         }
       });
@@ -667,10 +670,10 @@ function Index() {
         )}
 
         <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
-          Disclaimer: This tool only fetches result cards from the official FBISE portal
-          (portal.fbise.edu.pk) and renders them as PDFs. Errors &amp; omissions excepted — the
-          original document issued by the Controller of Examinations, FBISE remains the final
-          authority.
+          Disclaimer: This tool fetches result cards from official FBISE result sources
+          (portal.fbise.edu.pk and result.fbise.edu.pk) and renders them as PDFs. Errors &amp;
+          omissions excepted — the original document issued by the Controller of Examinations,
+          FBISE remains the final authority.
         </p>
         <p className="mt-4 text-center text-xs font-semibold tracking-wide text-muted-foreground">
           Created by Usama Walayat

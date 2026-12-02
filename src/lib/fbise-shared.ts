@@ -6,13 +6,19 @@ export const GAZETTE_BASE = "https://result.fbise.edu.pk/";
 export const GAZETTE_FOLDERS: Record<string, string> = {
   "HSSC-I": "HSSC1A26",
   "HSSC-II": "HSSC1A26",
+  "SSC-2ND-2026": "SSC2A2026",
 };
+
+const CURRENT_RESULT_OPTIONS = [
+  { value: "SSC-2ND-2026", label: "SSC 2nd Annual (2026)" },
+] as const;
 
 export const CLASS_OPTIONS = [
   { value: "SSC-I", label: "SSC-I (2026) 1st Annual" },
   { value: "SSC-II", label: "SSC-II (2026) 1st Annual" },
   { value: "SSC-I-2nd", label: "SSC-I 2nd Annual (2025)" },
   { value: "SSC-II-2nd", label: "SSC-II 2nd Annual (2025)" },
+  ...CURRENT_RESULT_OPTIONS,
   { value: "SSC-I-TECH", label: "SSC-I (Matric-Tech) 2025" },
   { value: "SSC-II-TECH", label: "SSC-II (Matric-Tech) 2025" },
   { value: "SSC-I-TECH-2nd", label: "SSC-I (Matric-Tech) 2nd Annual" },
@@ -28,6 +34,17 @@ export const CLASS_OPTIONS = [
   { value: "HSSC-URDU", label: "Urdu International (Hong Kong) 2025" },
   { value: "DIPLOMA", label: "Diploma 1st Annual (2025)" },
 ] as const;
+
+/** Keep newly published official result options visible alongside saved class settings. */
+export function includeCurrentResultOptions(
+  options: readonly { value: string; label: string }[],
+): { value: string; label: string }[] {
+  const merged = [...options];
+  for (const current of CURRENT_RESULT_OPTIONS) {
+    if (!merged.some((option) => option.value === current.value)) merged.push(current);
+  }
+  return merged;
+}
 
 export const CLASS_VALUES = CLASS_OPTIONS.map((c) => c.value) as readonly string[];
 

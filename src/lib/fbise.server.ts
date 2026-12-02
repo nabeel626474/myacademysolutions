@@ -96,6 +96,14 @@ async function fetchGazette(cls: string, rollNo: string): Promise<CardResult | n
 }
 
 export async function fetchResultCard(cls: string, rollNo: string): Promise<CardResult> {
+  if (cls === "SSC-2ND-2026" && !/^[29]\d{6}$/.test(rollNo)) {
+    return {
+      ok: false,
+      rollNo,
+      error: "SSC 2nd Annual 2026 roll numbers must be 7 digits and start with 2 or 9.",
+    };
+  }
+
   const gazette = await fetchGazette(cls, rollNo);
   if (gazette) return gazette;
 

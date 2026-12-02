@@ -7,7 +7,7 @@ import { clearSignInStamp } from "@/lib/session";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SchoolRanking } from "@/components/school-ranking";
 
-import { CLASS_OPTIONS } from "@/lib/fbise-shared";
+import { CLASS_OPTIONS, includeCurrentResultOptions } from "@/lib/fbise-shared";
 import {
   addStaffMember,
   changeStaffRole,
@@ -131,7 +131,9 @@ function AdminPage() {
   const staff = overview.data?.staff ?? [];
   const savedClassText =
     settings && settings.classOptions.length > 0
-      ? settings.classOptions.map((c) => `${c.value} | ${c.label}`).join("\n")
+      ? includeCurrentResultOptions(settings.classOptions)
+          .map((c) => `${c.value} | ${c.label}`)
+          .join("\n")
       : defaultClassText;
 
   async function signOut() {
@@ -279,7 +281,7 @@ function AdminPage() {
               <h2 className="text-sm font-semibold">Class / examination options</h2>
               <p className="mt-1 text-sm text-muted-foreground">
                 One per line, written as <code>VALUE | Label shown to users</code>. The value must
-                match what the FBISE portal expects.
+                match an examination supported by its official FBISE result source.
               </p>
               <textarea
                 className="field mt-3 min-h-64 font-mono text-xs"
